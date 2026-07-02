@@ -1,0 +1,11 @@
+aiogram==3.13.1
+pyrogram==2.0.106
+TgCrypto==1.2.5
+aiosqlite==0.20.0
+apscheduler==3.10.4
+python-dotenv==1.0.1
+Pillow==10.4.0
+matplotlib==3.9.2
+qrcode==7.4.2
+aiofiles==23.2.1
+pytz==2024.2

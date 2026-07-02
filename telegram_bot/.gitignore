@@ -1,0 +1,28 @@
+.env
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+venv/
+.venv/
+env/
+
+# Data (contains sensitive DB files — do NOT commit)
+data/clones/
+data/father.db
+
+# Pyrogram session files
+*.session
+*.session-journal
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

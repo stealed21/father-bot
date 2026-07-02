@@ -1,0 +1,25 @@
+[Unit]
+Description=Father Bot — Telegram Multi-Tenant Control Tower
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=botuser
+WorkingDirectory=/opt/father-bot/telegram_bot
+ExecStart=/opt/father-bot/venv/bin/python -m father_bot.bot
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=father-bot
+
+# Load secrets from .env file
+EnvironmentFile=/opt/father-bot/telegram_bot/.env
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
