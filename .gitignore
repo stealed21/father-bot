@@ -36,3 +36,5 @@ scripts/
 node_modules/
 attached_assets/
 replit-screenshots/
+tsconfig.json
+tsconfig.base.json
