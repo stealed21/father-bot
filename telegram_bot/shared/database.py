@@ -521,9 +521,25 @@ async def save_rating(clone_id: int, order_id: int, rating: int) -> None:
 
 
 async def get_next_order_seq(clone_id: int) -> int:
+    """Return a globally unique, monotonically increasing order sequence number.
+
+    Uses the autoincrement rowid of a dedicated counter table to avoid the
+    COUNT(*) race condition when concurrent submissions arrive simultaneously.
+    """
     async with aiosqlite.connect(clone_db_path(clone_id)) as db:
-        async with db.execute("SELECT COUNT(*)+1 FROM orders") as cur:
-            return (await cur.fetchone())[0]  # type: ignore
+        # Ensure counter table exists (idempotent)
+        await db.execute(
+            "CREATE TABLE IF NOT EXISTS _order_seq (id INTEGER PRIMARY KEY AUTOINCREMENT)"
+        )
+        cur = await db.execute("INSERT INTO _order_seq DEFAULT VALUES")
+        seq = cur.lastrowid
+        await db.commit()
+        # Prune old rows to keep the table tiny (keep only the last 100)
+        await db.execute(
+            "DELETE FROM _order_seq WHERE id <= (SELECT MAX(id) - 100 FROM _order_seq)"
+        )
+        await db.commit()
+        return seq  # type: ignore[return-value]
 
 
 # ── Coupons ───────────────────────────────────────────────────────────────────

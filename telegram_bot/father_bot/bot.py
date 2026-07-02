@@ -15,6 +15,7 @@ from aiogram.fsm.storage.memory import MemoryStorage
 from config import FATHER_BOT_TOKEN, SUPER_ADMIN_IDS
 from clone_manager import health_check
 from shared.father_db import init_father_db
+from shared.handlers.admin.router import make_admin_router
 
 from father_bot.handlers import (
     main_menu,
@@ -50,6 +51,9 @@ async def main() -> None:
     dp.include_router(global_stats.router)
     dp.include_router(settings_handler.router)
     dp.include_router(remote_dashboard.router)
+
+    # ── Shared admin panel (handles all clone:* dashboard actions) ──────────
+    dp.include_router(make_admin_router())
 
     # Respawn active clones & resolve channel conflicts on startup
     await health_check(father_bot=bot, super_admin_ids=SUPER_ADMIN_IDS)

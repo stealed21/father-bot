@@ -174,10 +174,12 @@ async def update_clone_stats(clone_id: int, total_users: int, total_revenue: flo
 # ── Channels ──────────────────────────────────────────────────────────────────
 
 async def add_channel_to_clone(clone_id: int, channel_id: str, channel_name: str, added_at: str) -> int:
+    """Insert a new active channel row. Returns the row id."""
     async with aiosqlite.connect(FATHER_DB_PATH) as db:
         cur = await db.execute(
+            # columns:  clone_id, channel_id, channel_name, added_at, status
             "INSERT INTO clone_channels(clone_id, channel_id, channel_name, added_at, status) "
-            "VALUES(?,?,?,'active',?)",
+            "VALUES(?, ?, ?, ?, 'active')",
             (clone_id, channel_id, channel_name, added_at),
         )
         await db.commit()

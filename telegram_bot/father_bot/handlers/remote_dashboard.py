@@ -8,6 +8,19 @@ from aiogram.utils.keyboard import InlineKeyboardBuilder
 from config import SUPER_ADMIN_IDS
 from shared.father_db import get_clone, get_clone_channels
 
+# Import send_* display helpers from the canonical admin router module
+from shared.handlers.admin.router import (
+    send_broadcast_menu,
+    send_channels_menu,
+    send_content_menu,
+    send_coupons_menu,
+    send_payments_menu,
+    send_pricing_menu,
+    send_referrals_menu,
+    send_settings_menu,
+)
+from shared.handlers.admin.stats import send_stats
+
 router = Router()
 
 
@@ -78,7 +91,6 @@ async def cb_clone_dashboard(cb: CallbackQuery) -> None:
 async def rd_stats(cb: CallbackQuery) -> None:
     if not _is_admin(cb.from_user.id): return await cb.answer("⛔", show_alert=True)
     clone_id = int(cb.data.split(":")[2])  # type: ignore[union-attr]
-    from shared.handlers.admin.stats import send_stats
     await send_stats(cb, clone_id)
 
 
@@ -86,7 +98,6 @@ async def rd_stats(cb: CallbackQuery) -> None:
 async def rd_content(cb: CallbackQuery) -> None:
     if not _is_admin(cb.from_user.id): return await cb.answer("⛔", show_alert=True)
     clone_id = int(cb.data.split(":")[2])  # type: ignore[union-attr]
-    from shared.handlers.admin.content_mgmt import send_content_menu
     await send_content_menu(cb, clone_id)
 
 
@@ -94,7 +105,6 @@ async def rd_content(cb: CallbackQuery) -> None:
 async def rd_pricing(cb: CallbackQuery) -> None:
     if not _is_admin(cb.from_user.id): return await cb.answer("⛔", show_alert=True)
     clone_id = int(cb.data.split(":")[2])  # type: ignore[union-attr]
-    from shared.handlers.admin.pricing import send_pricing_menu
     await send_pricing_menu(cb, clone_id)
 
 
@@ -102,7 +112,6 @@ async def rd_pricing(cb: CallbackQuery) -> None:
 async def rd_payments(cb: CallbackQuery) -> None:
     if not _is_admin(cb.from_user.id): return await cb.answer("⛔", show_alert=True)
     clone_id = int(cb.data.split(":")[2])  # type: ignore[union-attr]
-    from shared.handlers.admin.payments import send_payments_menu
     await send_payments_menu(cb, clone_id)
 
 
@@ -110,7 +119,6 @@ async def rd_payments(cb: CallbackQuery) -> None:
 async def rd_channels(cb: CallbackQuery) -> None:
     if not _is_admin(cb.from_user.id): return await cb.answer("⛔", show_alert=True)
     clone_id = int(cb.data.split(":")[2])  # type: ignore[union-attr]
-    from shared.handlers.admin.channels import send_channels_menu
     await send_channels_menu(cb, clone_id)
 
 
@@ -118,7 +126,6 @@ async def rd_channels(cb: CallbackQuery) -> None:
 async def rd_broadcast(cb: CallbackQuery) -> None:
     if not _is_admin(cb.from_user.id): return await cb.answer("⛔", show_alert=True)
     clone_id = int(cb.data.split(":")[2])  # type: ignore[union-attr]
-    from shared.handlers.admin.broadcast import send_broadcast_menu
     await send_broadcast_menu(cb, clone_id)
 
 
@@ -126,7 +133,6 @@ async def rd_broadcast(cb: CallbackQuery) -> None:
 async def rd_coupons(cb: CallbackQuery) -> None:
     if not _is_admin(cb.from_user.id): return await cb.answer("⛔", show_alert=True)
     clone_id = int(cb.data.split(":")[2])  # type: ignore[union-attr]
-    from shared.handlers.admin.coupons import send_coupons_menu
     await send_coupons_menu(cb, clone_id)
 
 
@@ -134,7 +140,6 @@ async def rd_coupons(cb: CallbackQuery) -> None:
 async def rd_referrals(cb: CallbackQuery) -> None:
     if not _is_admin(cb.from_user.id): return await cb.answer("⛔", show_alert=True)
     clone_id = int(cb.data.split(":")[2])  # type: ignore[union-attr]
-    from shared.handlers.admin.referrals import send_referrals_menu
     await send_referrals_menu(cb, clone_id)
 
 
@@ -142,5 +147,4 @@ async def rd_referrals(cb: CallbackQuery) -> None:
 async def rd_settings(cb: CallbackQuery) -> None:
     if not _is_admin(cb.from_user.id): return await cb.answer("⛔", show_alert=True)
     clone_id = int(cb.data.split(":")[2])  # type: ignore[union-attr]
-    from shared.handlers.admin.settings import send_settings_menu
     await send_settings_menu(cb, clone_id)

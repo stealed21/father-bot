@@ -231,6 +231,8 @@ async def fsm_reject_reason(msg: Message, state: FSMContext) -> None:
 
 @router.callback_query(F.data.startswith("order:reject_skip:"))
 async def cb_reject_skip(cb: CallbackQuery, state: FSMContext) -> None:
+    if not _is_admin(cb.from_user.id):
+        return await cb.answer("⛔", show_alert=True)
     await state.clear()
     parts = cb.data.split(":")  # type: ignore[union-attr]
     inbox_id, clone_id = int(parts[2]), int(parts[3])
